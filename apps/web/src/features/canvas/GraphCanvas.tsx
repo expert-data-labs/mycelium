@@ -47,12 +47,14 @@ export function GraphCanvas({ graphId }: { graphId: string }) {
       const positions = resolvePositions(data.nodes, auto);
       placed.current = positions;
       setNodes(
-        data.nodes.map((n) => ({
-          id: n.id,
-          type: "topic",
-          position: positions.get(n.id) ?? { x: 0, y: 0 },
-          data: { title: n.title, isSelected: false, isDropTarget: false },
-        })),
+        data.nodes.map(
+          (n): TopicFlowNode => ({
+            id: n.id,
+            type: "topic",
+            position: positions.get(n.id) ?? { x: 0, y: 0 },
+            data: { title: n.title, isSelected: false, isDropTarget: false },
+          }),
+        ),
       );
     };
     void place();
