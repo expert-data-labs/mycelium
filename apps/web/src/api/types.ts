@@ -28,15 +28,15 @@ export interface components {
         /** HealthResponse */
         HealthResponse: {
             /**
-             * Status
-             * @enum {string}
-             */
-            status: "ok" | "degraded";
-            /**
              * Database
              * @enum {string}
              */
             database: "connected" | "unreachable";
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "ok" | "degraded";
         };
     };
     responses: never;
