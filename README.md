@@ -48,5 +48,5 @@ frontend's API types from FastAPI's OpenAPI spec). `make help` lists everything.
 
 ## Status
 
-M0 (walking skeleton) in progress. Next: M1, graph core.
+M0 done. M1 (graph core: graphs, topic tree, drag to re-parent) in progress.
 Evolves from the `graph-llm` prototype (React Flow UI, FastAPI + Neo4j CRUD, Ollama agent).
