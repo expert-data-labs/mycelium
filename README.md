@@ -31,6 +31,7 @@ Phase 2 data layer: dlt → DuckDB → dbt → Dagster.
 - [REQUIREMENTS.md](REQUIREMENTS.md): purpose, features, decisions
 - [TECH_STACK.md](TECH_STACK.md): stack and rationale
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): diagrams, data model, flows, API
+- [docs/MILESTONES.md](docs/MILESTONES.md): build plan, M0 → v1.0 → data platform
 
 ## Status
 
