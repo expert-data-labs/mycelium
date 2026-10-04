@@ -10,3 +10,9 @@ dist/
 .env.*
 !.env.example
 .DS_Store
+random.txt# Tooling caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+coverage/
+*.tsbuildinfo
