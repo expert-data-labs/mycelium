@@ -9,6 +9,7 @@ from logging.config import fileConfig
 from alembic import context
 from sqlalchemy import create_engine, pool
 
+import mycelium.db.models  # noqa: F401  (registers tables on Base.metadata)
 from mycelium.db.base import Base
 from mycelium.settings import get_settings
 
@@ -16,7 +17,6 @@ config = context.config
 if config.config_file_name is not None:
     fileConfig(config.config_file_name)
 
-# Import model modules here as they are added (M1+), so autogenerate can see them.
 target_metadata = Base.metadata
 DATABASE_URL = get_settings().database_url
 
