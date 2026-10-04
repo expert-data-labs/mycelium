@@ -4,76 +4,254 @@
  */
 
 export interface paths {
-    "/health": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Health */
-        get: operations["getHealth"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
+  "/graphs": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
     };
+    /** List Graphs */
+    get: operations["listGraphs"];
+    put?: never;
+    /** Create Graph */
+    post: operations["createGraph"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/graphs/{graph_id}": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post?: never;
+    /** Delete Graph */
+    delete: operations["deleteGraph"];
+    options?: never;
+    head?: never;
+    /** Rename Graph */
+    patch: operations["renameGraph"];
+    trace?: never;
+  };
+  "/graphs/{graph_id}/nodes": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Get Graph Nodes */
+    get: operations["getGraphNodes"];
+    put?: never;
+    /** Create Node */
+    post: operations["createNode"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/health": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Health */
+    get: operations["getHealth"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/nodes/{node_id}": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post?: never;
+    /** Delete Node */
+    delete: operations["deleteNode"];
+    options?: never;
+    head?: never;
+    /**
+     * Update Node
+     * @description Rename, edit the description, move on the canvas, or re-parent (cycle-checked).
+     */
+    patch: operations["updateNode"];
+    trace?: never;
+  };
 }
 export type webhooks = Record<string, never>;
 export interface components {
-    schemas: {
-        /** HealthResponse */
-        HealthResponse: {
-            /**
-             * Database
-             * @enum {string}
-             */
-            database: "connected" | "unreachable";
-            /**
-             * Status
-             * @enum {string}
-             */
-            status: "ok" | "degraded";
-        };
+  schemas: {
+    /** DeleteMode */
+    DeleteMode: "promote" | "cascade";
+    /** DeleteNodeOut */
+    DeleteNodeOut: {
+      /** Deleted Ids */
+      deleted_ids: string[];
+      /** New Parent Id */
+      new_parent_id: string | null;
+      /** Promoted Ids */
+      promoted_ids: string[];
     };
-    responses: never;
-    parameters: never;
-    requestBodies: never;
-    headers: never;
-    pathItems: never;
+    /** ErrorOut */
+    ErrorOut: {
+      /** Code */
+      code: string;
+      /** Message */
+      message: string;
+    };
+    /** GraphCreate */
+    GraphCreate: {
+      /** Title */
+      title: string;
+    };
+    /** GraphNodesOut */
+    GraphNodesOut: {
+      graph: components["schemas"]["GraphOut"];
+      /** Nodes */
+      nodes: components["schemas"]["NodeOut"][];
+    };
+    /** GraphOut */
+    GraphOut: {
+      /**
+       * Created At
+       * Format: date-time
+       */
+      created_at: string;
+      /**
+       * Id
+       * Format: uuid
+       */
+      id: string;
+      /** Title */
+      title: string;
+      /**
+       * Updated At
+       * Format: date-time
+       */
+      updated_at: string;
+    };
+    /** GraphUpdate */
+    GraphUpdate: {
+      /** Title */
+      title: string;
+    };
+    /** HTTPValidationError */
+    HTTPValidationError: {
+      /** Detail */
+      detail?: components["schemas"]["ValidationError"][];
+    };
+    /** HealthResponse */
+    HealthResponse: {
+      /**
+       * Database
+       * @enum {string}
+       */
+      database: "connected" | "unreachable";
+      /**
+       * Status
+       * @enum {string}
+       */
+      status: "ok" | "degraded";
+    };
+    /** NodeCreate */
+    NodeCreate: {
+      /**
+       * Description
+       * @default
+       */
+      description?: string;
+      /** Parent Id */
+      parent_id?: string | null;
+      /** Pos X */
+      pos_x?: number | null;
+      /** Pos Y */
+      pos_y?: number | null;
+      /** Title */
+      title: string;
+    };
+    /** NodeOut */
+    NodeOut: {
+      /**
+       * Created At
+       * Format: date-time
+       */
+      created_at: string;
+      /** Description */
+      description: string;
+      /**
+       * Graph Id
+       * Format: uuid
+       */
+      graph_id: string;
+      /**
+       * Id
+       * Format: uuid
+       */
+      id: string;
+      /** Parent Id */
+      parent_id: string | null;
+      /** Pos X */
+      pos_x: number | null;
+      /** Pos Y */
+      pos_y: number | null;
+      /** Title */
+      title: string;
+      /**
+       * Updated At
+       * Format: date-time
+       */
+      updated_at: string;
+    };
+    /**
+     * NodeUpdate
+     * @description Partial update: only fields present in the request body are applied.
+     */
+    NodeUpdate: {
+      /** Description */
+      description?: string | null;
+      /** Parent Id */
+      parent_id?: string | null;
+      /** Pos X */
+      pos_x?: number | null;
+      /** Pos Y */
+      pos_y?: number | null;
+      /** Title */
+      title?: string | null;
+    };
+    /** ValidationError */
+    ValidationError: {
+      /** Location */
+      loc: (string | number)[];
+      /** Message */
+      msg: string;
+      /** Error Type */
+      type: string;
+    };
+  };
+  responses: never;
+  parameters: never;
+  requestBodies: never;
+  headers: never;
+  pathItems: never;
 }
 export type $defs = Record<string, never>;
-export interface operations {
-    getHealth: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HealthResponse"];
-                };
-            };
-            /** @description API is up but the database is unreachable */
-            503: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HealthResponse"];
-                };
-            };
-        };
-    };
-}
+export type operations = Record<string, unknown>;
