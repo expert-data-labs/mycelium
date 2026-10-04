@@ -21,18 +21,18 @@ Over time the graph becomes a visual map of your learning journey.
 Chatting in **Raft** sends the LLM: summaries of *Distributed Systems* → *Consensus* → *Raft*'s own history.
 It does **not** send anything about *Kafka*.
 
-## Planned architecture (indicative — stack not final)
+## Stack
 
-```
-React + React Flow  (graph canvas + chat panel)
-        ↓ REST / streaming
-FastAPI  (graph API, context builder, LLM agent)
-        ↓                 ↓
-Neo4j (nodes, edges,   Ollama / LLM provider
-       messages, summaries)
-```
+React + TypeScript + React Flow · Python + FastAPI · PostgreSQL · LiteLLM (Gemini / Groq / Ollama) · Procrastinate.
+Phase 2 data layer: dlt → DuckDB → dbt → Dagster.
+
+## Docs
+
+- [REQUIREMENTS.md](REQUIREMENTS.md): purpose, features, decisions
+- [TECH_STACK.md](TECH_STACK.md): stack and rationale
+- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): diagrams, data model, flows, API
 
 ## Status
 
-Requirements finalised — see [REQUIREMENTS.md](REQUIREMENTS.md). Tech stack is next.
+Requirements, tech stack and architecture finalised. Next: scaffolding.
 Evolves from the `graph-llm` prototype (React Flow UI, FastAPI + Neo4j CRUD, Ollama agent).
