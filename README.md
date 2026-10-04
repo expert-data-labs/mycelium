@@ -33,7 +33,20 @@ Phase 2 data layer: dlt → DuckDB → dbt → Dagster.
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): diagrams, data model, flows, API
 - [docs/MILESTONES.md](docs/MILESTONES.md): build plan, M0 → v1.0 → data platform
 
+## Quick start
+
+Needs Docker, [uv](https://docs.astral.sh/uv/) and Node 22+.
+
+```bash
+make dev        # Postgres in Docker, migrations, API on :8000, web on :5173
+```
+
+Open http://localhost:5173. You should see **API: healthy · DB: connected**.
+
+Other commands: `make test`, `make lint`, `make typecheck`, `make types` (regenerate the
+frontend's API types from FastAPI's OpenAPI spec). `make help` lists everything.
+
 ## Status
 
-Requirements, tech stack and architecture finalised. Next: scaffolding.
+M0 (walking skeleton) in progress. Next: M1, graph core.
 Evolves from the `graph-llm` prototype (React Flow UI, FastAPI + Neo4j CRUD, Ollama agent).
