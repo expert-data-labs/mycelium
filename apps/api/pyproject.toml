@@ -19,6 +19,7 @@ dev = [
     "httpx>=0.28",
     "ruff>=0.8",
     "mypy>=1.13",
+    "testcontainers[postgres]>=4.8",
 ]
 
 [build-system]
@@ -44,7 +45,12 @@ strict = true
 files = ["src", "tests", "scripts"]
 plugins = ["pydantic.mypy"]
 
+[[tool.mypy.overrides]]
+module = ["testcontainers.*"]
+ignore_missing_imports = true
+
 # ---------------------------------------------------------------- pytest
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-ra"
+markers = ["integration: needs Docker (Postgres via Testcontainers)"]
