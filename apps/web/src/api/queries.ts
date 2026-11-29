@@ -1,4 +1,4 @@
-/** TanStack Query hooks for graphs and nodes. */
+/** TanStack Query hooks for graphs, nodes and chat history. */
 
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
@@ -9,6 +9,7 @@ import { api, type DeleteMode, type GraphNodes, type NodeCreate, type NodeUpdate
 export const keys = {
   graphs: ["graphs"] as const,
   graphNodes: (graphId: string) => ["graphs", graphId, "nodes"] as const,
+  messages: (nodeId: string) => ["nodes", nodeId, "messages"] as const,
 };
 
 function useErrorToast() {
@@ -118,5 +119,14 @@ export function useDeleteNode(graphId: string) {
       api.deleteNode(nodeId, children),
     onSuccess: () => qc.invalidateQueries({ queryKey: keys.graphNodes(graphId) }),
     onError,
+  });
+}
+
+// ---------------------------------------------------------------- messages
+
+export function useNodeMessages(nodeId: string) {
+  return useQuery({
+    queryKey: keys.messages(nodeId),
+    queryFn: async () => (await api.listMessages(nodeId)).messages,
   });
 }

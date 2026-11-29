@@ -2,17 +2,60 @@ import { useEffect, useRef, useState } from "react";
 
 import { useCreateNode, useGraphNodes, useUpdateNode } from "../../api/queries";
 import type { TopicNode } from "../../api/client";
-import { useUi } from "../../stores/ui";
+import { type PanelTab, useUi } from "../../stores/ui";
+import { ChatPanel } from "../chat/ChatPanel";
 import { DeleteNodeDialog } from "./DeleteNodeDialog";
 
-/** Right-hand panel for the selected topic. */
+const TABS: { id: PanelTab; label: string }[] = [
+  { id: "chat", label: "Chat" },
+  { id: "details", label: "Details" },
+];
+
+/** Right-hand panel for the selected topic: its chat and its details. */
 export function NodePanel({ graphId }: { graphId: string }) {
   const selectedNodeId = useUi((s) => s.selectedNodeId);
+  const tab = useUi((s) => s.panelTab);
+  const setTab = useUi((s) => s.setPanelTab);
   const { data } = useGraphNodes(graphId);
   const node = data?.nodes.find((n) => n.id === selectedNodeId);
   if (!node || !data) return null;
-  // key: reset local form state when the selection changes.
-  return <NodeDetails key={node.id} graphId={graphId} node={node} allNodes={data.nodes} />;
+
+  return (
+    <aside
+      aria-label="Topic"
+      className="flex w-[28rem] shrink-0 flex-col border-l border-stone-200 bg-white dark:border-stone-700 dark:bg-stone-900"
+    >
+      <header className="border-b border-stone-200 px-4 pt-3 dark:border-stone-700">
+        <h2 className="truncate text-sm font-semibold" title={node.title}>
+          {node.title}
+        </h2>
+        <div role="tablist" aria-label="Topic panel" className="mt-2 flex gap-4 text-sm">
+          {TABS.map((t) => (
+            <button
+              key={t.id}
+              type="button"
+              role="tab"
+              aria-selected={tab === t.id}
+              className={`-mb-px border-b-2 pb-2 ${
+                tab === t.id
+                  ? "border-stone-900 font-medium dark:border-stone-100"
+                  : "border-transparent text-stone-500 hover:text-stone-800 dark:hover:text-stone-200"
+              }`}
+              onClick={() => setTab(t.id)}
+            >
+              {t.label}
+            </button>
+          ))}
+        </div>
+      </header>
+      {/* key: reset local state (form fields, chat draft) when the selection changes. */}
+      {tab === "chat" ? (
+        <ChatPanel key={node.id} node={node} />
+      ) : (
+        <NodeDetails key={node.id} graphId={graphId} node={node} allNodes={data.nodes} />
+      )}
+    </aside>
+  );
 }
 
 function NodeDetails({
@@ -67,10 +110,7 @@ function NodeDetails({
     );
 
   return (
-    <aside
-      aria-label="Topic details"
-      className="flex w-80 shrink-0 flex-col gap-4 border-l border-stone-200 bg-white p-4 dark:border-stone-700 dark:bg-stone-900"
-    >
+    <div className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto p-4">
       <label className="flex flex-col gap-1 text-xs font-medium text-stone-500">
         Title
         <input
@@ -130,6 +170,6 @@ function NodeDetails({
           onClose={() => setDeleteOpen(false)}
         />
       )}
-    </aside>
+    </div>
   );
 }

@@ -100,6 +100,15 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
   schemas: {
+    /**
+     * ChatStreamEvent
+     * @description One server-sent event in a chat stream, tagged by `type`.
+     */
+    ChatStreamEvent:
+      | components["schemas"]["StreamStartEvent"]
+      | components["schemas"]["StreamTokenEvent"]
+      | components["schemas"]["StreamDoneEvent"]
+      | components["schemas"]["StreamErrorEvent"];
     /** DeleteMode */
     DeleteMode: "promote" | "cascade";
     /** DeleteNodeOut */
@@ -172,6 +181,47 @@ export interface components {
        */
       status: "ok" | "degraded";
     };
+    /** MessageCreate */
+    MessageCreate: {
+      /** Content */
+      content: string;
+    };
+    /** MessageOut */
+    MessageOut: {
+      /**
+       * Content
+       */
+      content: string;
+      /**
+       * Created At
+       * Format: date-time
+       */
+      created_at: string;
+      /**
+       * Id
+       * Format: uuid
+       */
+      id: string;
+      /** Model */
+      model: string | null;
+      /**
+       * Node Id
+       * Format: uuid
+       */
+      node_id: string;
+      /** Provider */
+      provider: string | null;
+      /**
+       * Role
+       * @enum {string}
+       */
+      role: "user" | "assistant" | "seed";
+    };
+    /** MessagesOut */
+    MessagesOut: {
+      /** Messages */
+      messages: components["schemas"]["MessageOut"][];
+    };
     /** NodeCreate */
     NodeCreate: {
       /**
@@ -236,6 +286,50 @@ export interface components {
       pos_y?: number | null;
       /** Title */
       title?: string | null;
+    };
+    /** StreamDoneEvent */
+    StreamDoneEvent: {
+      assistant_message: components["schemas"]["MessageOut"];
+      /**
+       * Type
+       * @constant
+       */
+      type: "done";
+      user_message: components["schemas"]["MessageOut"];
+    };
+    /** StreamErrorEvent */
+    StreamErrorEvent: {
+      /** Code */
+      code: string;
+      /** Message */
+      message: string;
+      /**
+       * Type
+       * @constant
+       */
+      type: "error";
+    };
+    /** StreamStartEvent */
+    StreamStartEvent: {
+      /** Model */
+      model: string;
+      /** Provider */
+      provider: string;
+      /**
+       * Type
+       * @constant
+       */
+      type: "start";
+    };
+    /** StreamTokenEvent */
+    StreamTokenEvent: {
+      /** Text */
+      text: string;
+      /**
+       * Type
+       * @constant
+       */
+      type: "token";
     };
     /** ValidationError */
     ValidationError: {

@@ -43,10 +43,14 @@ make dev        # Postgres in Docker, migrations, API on :8000, web on :5173
 
 Open http://localhost:5173. You should see **API: healthy · DB: connected**.
 
+To chat, put a free API key in `.env`: `GEMINI_API_KEY` from
+[Google AI Studio](https://aistudio.google.com), and optionally `GROQ_API_KEY` from
+[Groq](https://console.groq.com) for the fallback model. Restart `make dev` after editing `.env`.
+
 Other commands: `make test`, `make lint`, `make typecheck`, `make types` (regenerate the
 frontend's API types from FastAPI's OpenAPI spec). `make help` lists everything.
 
 ## Status
 
-M0 done. M1 (graph core: graphs, topic tree, drag to re-parent) in progress.
+M0 and M1 (graph core) done. M2 (chat in one topic, streamed over SSE) in progress.
 Evolves from the `graph-llm` prototype (React Flow UI, FastAPI + Neo4j CRUD, Ollama agent).
