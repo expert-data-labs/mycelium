@@ -5,6 +5,7 @@ it is started from `apps/api` (the Makefile does this) or from the repo root.
 """
 
 from functools import lru_cache
+from uuid import UUID
 
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
@@ -19,6 +20,9 @@ class Settings(BaseSettings):
     # psycopg 3 driver: the same URL works for the async app engine and sync Alembic.
     database_url: str = "postgresql+psycopg://mycelium:mycelium@localhost:5432/mycelium"
     db_health_timeout_seconds: float = 2.0
+
+    # v1 is single-user: every request acts as this owner (seeded by migration 0002).
+    default_user_id: UUID = UUID("00000000-0000-0000-0000-000000000001")
 
 
 @lru_cache

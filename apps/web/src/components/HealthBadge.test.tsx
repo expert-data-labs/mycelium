@@ -2,13 +2,13 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { App } from "./App";
+import { HealthBadge } from "./HealthBadge";
 
-function renderApp() {
+function renderBadge() {
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   return render(
     <QueryClientProvider client={client}>
-      <App />
+      <HealthBadge />
     </QueryClientProvider>,
   );
 }
@@ -24,22 +24,22 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-describe("health status", () => {
+describe("HealthBadge", () => {
   it("shows healthy API and connected DB", async () => {
     stubFetch(200, { status: "ok", database: "connected" });
-    renderApp();
+    renderBadge();
     expect(await screen.findByText("API: healthy · DB: connected")).toBeInTheDocument();
   });
 
   it("shows the database as unreachable on 503", async () => {
     stubFetch(503, { status: "degraded", database: "unreachable" });
-    renderApp();
+    renderBadge();
     expect(await screen.findByText("API: healthy · DB: unreachable")).toBeInTheDocument();
   });
 
   it("shows the API as unreachable when the request fails", async () => {
     stubFetch(502, {});
-    renderApp();
+    renderBadge();
     expect(await screen.findByText("API: unreachable · DB: unknown")).toBeInTheDocument();
   });
 });
